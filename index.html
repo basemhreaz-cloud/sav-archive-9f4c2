@@ -183,7 +183,18 @@ function render(data){
   var chips=document.getElementById('chips');
   var html='', chipHtml='';
   document.getElementById('libTitle').textContent=data.title||'مكتبتك';
-  document.getElementById('libSub').textContent=data.sub||'';
+  // العد محسوب من البيانات نفسها مش مكتوب في النص
+  (function(){
+    var urls={}, n=0;
+    (data.sections||[]).forEach(function(sec){
+      (sec.items||[]).forEach(function(it){
+        if(it.editions){it.editions.forEach(function(v){if(v.u&&!urls[v.u]){urls[v.u]=1;n++}});return}
+        if(it.u&&!urls[it.u]){urls[it.u]=1;n++}
+      });
+    });
+    var label=(data.sub||'').replace(/[٠-٩0-9]+\s*ملف/, ar(n)+' ملف');
+    document.getElementById('libSub').textContent=label;
+  })();
   document.getElementById('stamp').textContent=data.stamp||'';
   data.sections.forEach(function(sec,si){
     var count=sec.items.length;
