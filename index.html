@@ -223,8 +223,9 @@ function render(data){
   document.getElementById('lockView').style.display='none';
   document.getElementById('libView').classList.add('on');
   document.getElementById('lockBtn').style.display='inline-flex';
-  document.getElementById('q').addEventListener('input',function(e){
-    var q=e.target.value.trim().toLowerCase();
+  var qi=document.getElementById('q');
+  function applyFilter(v){
+    var q=(v||'').trim().toLowerCase();
     var shown=0;
     document.querySelectorAll('#list .f').forEach(function(el){
       var ok=!q||el.getAttribute('data-k').indexOf(q)>-1;
@@ -235,8 +236,11 @@ function render(data){
       var any=sec.querySelectorAll('.f:not([style*="none"])').length>0;
       sec.style.display=any?'':'none';
     });
-    document.getElementById('empty').style.display=shown?'none':'block';
-  });
+    // «مفيش ملف بالاسم ده» بعد بحث فعلي بس: لازم المستخدم يكتب حاجة، ومفيش نتيجة
+    document.getElementById('empty').style.display=(q && !shown)?'block':'none';
+  }
+  qi.addEventListener('input',function(e){applyFilter(e.target.value)});
+  applyFilter(qi.value);
   document.querySelectorAll('#chips .chip').forEach(function(c){
     c.addEventListener('click',function(){
       document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.remove('on')});
