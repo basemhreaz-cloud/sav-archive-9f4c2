@@ -177,6 +177,19 @@ function decrypt(pw){
 }
 
 var DATA=null, els={};
+// أرقام الصفحات والأحجام بتتقرا من الملفات نفسها (books-meta.json) مش مكتوبة بالإيد
+var BOOKMETA={};
+function baseName(u){if(!u)return '';var m=String(u).split('?')[0].split('/');return m[m.length-1]}
+function pagesOf(u){var b=BOOKMETA[baseName(u)];return b&&b.pages?b.pages:null}
+function bytesOf(u){var b=BOOKMETA[baseName(u)];return b&&b.bytes?b.bytes:null}
+function loadBookMeta(){
+  try{
+    return fetch('books-meta.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.books)return;
+      j.books.forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
+    }).catch(function(){});
+  }catch(e){}
+}
 function render(data){
   DATA=data;
   var list=document.getElementById('list');
@@ -208,7 +221,8 @@ function render(data){
       if(it.editions){
         html+='<article class="f editions" data-k="'+esc(it.t+' امتحانات الترم الأول نسخة الطالب المدرس')+'"><h3 class="t">'+esc(it.t)+'</h3>';
         it.editions.forEach(function(v){
-          var m=ar(v.pages)+' صفحة · '+(v.sizeText||mb(v.bytes));
+          var _p=pagesOf(v.u)||v.pages, _b=bytesOf(v.u)||v.bytes;
+          var m=ar(_p)+' صفحة · '+(v.sizeText||mb(_b));
           html+='<div class="edition"><div class="body"><p class="edition-label">'+esc(v.t)+'</p><p class="m">'+esc(m)+'</p></div>'
             +(v.u?'<a class="dl" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('تنزيل '+v.t+' '+it.t)+'">تنزيل</a>':'<span class="dl">قريب</span>')+'</div>';
         });
@@ -216,8 +230,9 @@ function render(data){
         return;
       }
       var meta=[];
-      if(it.pages){meta.push(ar(it.pages)+' صفحة')}
-      if(it.sizeText){meta.push(it.sizeText)}else if(it.bytes){meta.push(mb(it.bytes))}
+      var _ip=pagesOf(it.u)||it.pages, _ib=bytesOf(it.u)||it.bytes;
+      if(_ip){meta.push(ar(_ip)+' صفحة')}
+      if(it.sizeText){meta.push(it.sizeText)}else if(_ib){meta.push(mb(_ib))}
       if(it.note){meta.push(it.note)}
       var searchKey=(it.t+' '+(it.f||'')).toLowerCase();
       if(it.u){
@@ -296,7 +311,9 @@ if(!window.crypto||!window.crypto.subtle){
 }else{
   var saved=null;
   try{saved=localStorage.getItem('esv')}catch(e){}
+  loadBookMeta().then(function(){
   if(saved){unlock(saved,true,true)}
+  });
 }
 })();
 </script>

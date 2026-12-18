@@ -1,0 +1,65 @@
+{
+ "generated": null,
+ "books": [
+  {
+   "file": "files/term2/p1-book.pdf",
+   "name_ar": "أولى ابتدائي",
+   "name_en": "Grade 1",
+   "present": true,
+   "bytes": 33359804,
+   "pages": 208,
+   "md5": "9f2002207dda575444a73cbd3aaac36e",
+   "sha256": "0a45dc8349e796cafee7f6b085d958d4ca84da40c8e2fdeb75fee009609341a8"
+  },
+  {
+   "file": "files/term2/p2-book.pdf",
+   "name_ar": "تانية ابتدائي",
+   "name_en": "Grade 2",
+   "present": true,
+   "bytes": 15187245,
+   "pages": 201,
+   "md5": "aada744713944c125ff13dd90ce53a0d",
+   "sha256": "ec1d3b647f768cfe5857b09fa59617c820247274dd2e91af9a958a0690784a55"
+  },
+  {
+   "file": "files/term2/p3-book.pdf",
+   "name_ar": "تالتة ابتدائي",
+   "name_en": "Grade 3",
+   "present": true,
+   "bytes": 39034670,
+   "pages": 306,
+   "md5": "2c71f47b14b292d012f4bb05740c6a33",
+   "sha256": "1a2a48bce8e87f66c86b046f843de0e99053ea29e57d0d734001ff94bca79321"
+  },
+  {
+   "file": "files/term2/p4-book.pdf",
+   "name_ar": "رابعة ابتدائي",
+   "name_en": "Grade 4",
+   "present": true,
+   "bytes": 7492295,
+   "pages": 206,
+   "md5": "a0bf59d04d74fdc06210ab319f6365dd",
+   "sha256": "f2fa91982a22d117f60e2278bfcf9dd08747be5d9fc2bb782793e63096d795ed"
+  },
+  {
+   "file": "files/term2/p5-book.pdf",
+   "name_ar": "خامسة ابتدائي",
+   "name_en": "Grade 5",
+   "present": true,
+   "bytes": 39635070,
+   "pages": 208,
+   "md5": "04f44be6e83fa096d9cc475952dfed39",
+   "sha256": "5a9a08cc44d2740e6767e9992cabd875266ac999993d86718450621a7ba4c1d3"
+  },
+  {
+   "file": "files/term2/p6-book.pdf",
+   "name_ar": "سادسة ابتدائي",
+   "name_en": "Grade 6",
+   "present": true,
+   "bytes": 23706988,
+   "pages": 220,
+   "md5": "5866bdd03550f0f5250386dbb2b187ef",
+   "sha256": "3f7d851cdc7af1015b00ebd428584c1bc2274082d855cacabbfd8411a7558dc0"
+  }
+ ]
+}

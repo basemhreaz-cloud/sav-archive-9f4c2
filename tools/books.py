@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""فهرس كتب الترم الثاني — يقرأ الرقم الحقيقي من الملف نفسه.
+
+كل مرة كتاب جديد يوصل: حطّه في files/term2/ بنفس الاسم، وشغّل السكربت ده.
+بيكتب books-meta.json اللي صفحة المكتبة بتقرأ منه عدد الصفحات.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOOKS = [
+    ("p1-book.pdf", "أولى ابتدائي", "Grade 1"),
+    ("p2-book.pdf", "تانية ابتدائي", "Grade 2"),
+    ("p3-book.pdf", "تالتة ابتدائي", "Grade 3"),
+    ("p4-book.pdf", "رابعة ابتدائي", "Grade 4"),
+    ("p5-book.pdf", "خامسة ابتدائي", "Grade 5"),
+    ("p6-book.pdf", "سادسة ابتدائي", "Grade 6"),
+]
+
+
+def digest(path):
+    md5 = hashlib.md5()
+    sha = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            md5.update(chunk)
+            sha.update(chunk)
+    return md5.hexdigest(), sha.hexdigest()
+
+
+def pages(path):
+    out = subprocess.run(["pdfinfo", path], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        if line.startswith("Pages:"):
+            return int(line.split(":", 1)[1].strip())
+    return None
+
+
+def main():
+    meta = {"generated": None, "books": []}
+    for name, ar, en in BOOKS:
+        rel = "files/term2/" + name
+        path = os.path.join(ROOT, rel)
+        entry = {"file": rel, "name_ar": ar, "name_en": en, "present": os.path.exists(path)}
+        if entry["present"]:
+            entry["bytes"] = os.path.getsize(path)
+            entry["pages"] = pages(path)
+            entry["md5"], entry["sha256"] = digest(path)
+        meta["books"].append(entry)
+    out = os.path.join(ROOT, "books-meta.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1)
+    for b in meta["books"]:
+        print("%-14s %s" % (os.path.basename(b["file"]),
+                            ("%s صفحة · %s بايت · %s" % (b.get("pages"), b.get("bytes"), (b.get("md5") or "")[:12]))
+                            if b["present"] else "ناقص"))
+
+
+if __name__ == "__main__":
+    main()
