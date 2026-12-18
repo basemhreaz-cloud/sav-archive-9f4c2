@@ -199,7 +199,7 @@ function render(data){
         it.editions.forEach(function(v){
           var m=ar(v.pages)+' صفحة · '+(v.sizeText||mb(v.bytes));
           html+='<div class="edition"><div class="body"><p class="edition-label">'+esc(v.t)+'</p><p class="m">'+esc(m)+'</p></div>'
-            +'<a class="dl" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('تنزيل '+v.t+' '+it.t)+'">تنزيل</a></div>';
+            +(v.u?'<a class="dl" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('تنزيل '+v.t+' '+it.t)+'">تنزيل</a>':'<span class="dl">قريب</span>')+'</div>';
         });
         html+='</article>';
         return;
