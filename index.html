@@ -253,11 +253,13 @@ function fail(msg){
   var e=document.getElementById('err');
   e.textContent=msg;
 }
-function unlock(pw,remember){
+function unlock(pw,remember,silent){
   return decrypt(pw).then(function(data){
     if(remember){try{localStorage.setItem('esv',pw)}catch(e){}}
     render(data);
   }).catch(function(){
+    // باسورد محفوظ بقى غلط: امسحه في صمت، بدل ما الصفحة تفتح وفيها رسالة خطأ
+    if(silent){try{localStorage.removeItem('esv')}catch(e){} return}
     fail('كلمة السر غلط. جرّب تاني.');
     var b=document.getElementById('openBtn'); b.disabled=false; b.textContent='افتح المكتبة';
   });
@@ -283,7 +285,7 @@ if(!window.crypto||!window.crypto.subtle){
 }else{
   var saved=null;
   try{saved=localStorage.getItem('esv')}catch(e){}
-  if(saved){unlock(saved,true)}
+  if(saved){unlock(saved,true,true)}
 }
 })();
 </script>
