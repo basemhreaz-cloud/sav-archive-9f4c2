@@ -36,10 +36,10 @@
    "name_ar": "رابعة ابتدائي",
    "name_en": "Grade 4",
    "present": true,
-   "bytes": 7492488,
+   "bytes": 7492460,
    "pages": 206,
-   "md5": "2e10ced7f6ff83f6cd65c0157f4ab568",
-   "sha256": "4f43b78b247023441226a1580ca0fdbb371b24c1d225370be7e61a52d9f77c27"
+   "md5": "fa1d217246fc080a83ccd11130fbe785",
+   "sha256": "a4236ce0bf7224a931121157c6f4935e70387319aacad380c1c1e8860378f070"
   },
   {
    "file": "files/term2/p5-book.pdf",
@@ -546,7 +546,7 @@
   {
    "file": "files/term2/p4-book.pdf",
    "present": true,
-   "bytes": 7492488,
+   "bytes": 7492460,
    "pages": 206
   },
   {
