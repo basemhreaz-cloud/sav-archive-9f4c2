@@ -187,6 +187,7 @@ function loadBookMeta(){
     return fetch('books-meta.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       if(!j||!j.books)return;
       j.books.forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
+      (j.covers||[]).forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
     }).catch(function(){});
   }catch(e){}
 }
