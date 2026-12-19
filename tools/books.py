@@ -12,9 +12,8 @@ import sys
 
 # مسار جديد لكتاب اتصلح: المفتاح اسم المسار القديم، والقيمة المسار الجديد
 # (مالك واحد لكل مسار: بننشر مسار جديد بدل ما نكتب فوق ملف شغال)
-OVERRIDES = {
-    "p4-book.pdf": "files/term2/p4-book-2e10ced7.pdf",
-}
+# المسار العادي هو اللي الكارت بيشاور عليه دايمًا؛ مسار الـmd5 أرشيف بس.
+OVERRIDES = {}
 
 RAW = "https://raw.githubusercontent.com/basemhreaz-cloud/sav-archive-9f4c2/main/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
