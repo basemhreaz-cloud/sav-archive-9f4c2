@@ -60,6 +60,16 @@
    "pages": 220,
    "md5": "a885201da43de2e05857728c7d909a89",
    "sha256": "44332b4c35c29f3554045fbeabe925444966a31c6010234277c67b193c21c45a"
+  },
+  {
+   "file": "files/term2/p6-book-2.pdf",
+   "name_ar": "سادسة ابتدائي — الترم الثاني",
+   "name_en": "Grade 6 — Term 2",
+   "present": true,
+   "bytes": 7064882,
+   "pages": 104,
+   "md5": "f2a24522311a9dc2de542cfc46841253",
+   "sha256": "698ffc74f831826a85cf2e1a2f643b48db46b3d88fab26d074c68a5e22584c2b"
   }
  ],
  "covers": [
