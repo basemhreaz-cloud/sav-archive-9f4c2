@@ -10,6 +10,13 @@ import os
 import subprocess
 import sys
 
+# مسار جديد لكتاب اتصلح: المفتاح اسم المسار القديم، والقيمة المسار الجديد
+# (مالك واحد لكل مسار: بننشر مسار جديد بدل ما نكتب فوق ملف شغال)
+OVERRIDES = {
+    "p4-book.pdf": "files/term2/p4-book-2e10ced7.pdf",
+}
+
+RAW = "https://raw.githubusercontent.com/basemhreaz-cloud/sav-archive-9f4c2/main/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = [
     ("p1-book.pdf", "أولى ابتدائي", "Grade 1"),
@@ -53,9 +60,12 @@ COVERS = [
 def main():
     meta = {"generated": None, "books": [], "covers": [], "index": []}
     for name, ar, en in BOOKS:
-        rel = "files/term2/" + name
+        rel = OVERRIDES.get(name, "files/term2/" + name)
         path = os.path.join(ROOT, rel)
         entry = {"file": rel, "name_ar": ar, "name_en": en, "present": os.path.exists(path)}
+        if name in OVERRIDES:
+            entry["alias"] = name
+            entry["url"] = RAW + rel
         if entry["present"]:
             entry["bytes"] = os.path.getsize(path)
             entry["pages"] = pages(path)
