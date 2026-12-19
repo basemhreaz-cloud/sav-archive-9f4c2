@@ -56,20 +56,20 @@
    "name_ar": "سادسة ابتدائي",
    "name_en": "Grade 6",
    "present": true,
-   "bytes": 23934826,
+   "bytes": 26539966,
    "pages": 220,
-   "md5": "a885201da43de2e05857728c7d909a89",
-   "sha256": "44332b4c35c29f3554045fbeabe925444966a31c6010234277c67b193c21c45a"
+   "md5": "e1b8a21c07ab364fd37a29e5cb7889d3",
+   "sha256": "07f54092b7e14dc9a84a409875d8fd85aca88d565995c8145fc45cad4ddf455e"
   },
   {
    "file": "files/term2/p6-book-2.pdf",
    "name_ar": "سادسة ابتدائي — الترم الثاني",
    "name_en": "Grade 6 — Term 2",
    "present": true,
-   "bytes": 7064882,
+   "bytes": 7414672,
    "pages": 104,
-   "md5": "f2a24522311a9dc2de542cfc46841253",
-   "sha256": "698ffc74f831826a85cf2e1a2f643b48db46b3d88fab26d074c68a5e22584c2b"
+   "md5": "4cd41b74093d775cdfdf7d04764ffd3a",
+   "sha256": "f9eac8ff4f946bc480f7208db9af049c454587ca594e8620bdc1d2ac0671dbac"
   }
  ],
  "covers": [
@@ -558,13 +558,13 @@
   {
    "file": "files/term2/p6-book-2.pdf",
    "present": true,
-   "bytes": 7064882,
+   "bytes": 7414672,
    "pages": 104
   },
   {
    "file": "files/term2/p6-book.pdf",
    "present": true,
-   "bytes": 23934826,
+   "bytes": 26539966,
    "pages": 220
   }
  ]
