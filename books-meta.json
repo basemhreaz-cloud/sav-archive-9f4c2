@@ -46,10 +46,10 @@
    "name_ar": "خامسة ابتدائي",
    "name_en": "Grade 5",
    "present": true,
-   "bytes": 38717907,
+   "bytes": 41339649,
    "pages": 208,
-   "md5": "53e9acc7fc7f5fe31a492af33a2bcfce",
-   "sha256": "50a11acd1596689168d61053c8829bc2c1a33f49b307d61f93a63816751b8f32"
+   "md5": "545f991b5200b86a55df6c6aa7bc129d",
+   "sha256": "50e5b12add5ad9d3ec3e2bc8c6261ec32ddb78d56515a840856ac6bd3e771ede"
   },
   {
    "file": "files/term2/p6-book.pdf",
@@ -552,7 +552,7 @@
   {
    "file": "files/term2/p5-book.pdf",
    "present": true,
-   "bytes": 38717907,
+   "bytes": 41339649,
    "pages": 208
   },
   {
