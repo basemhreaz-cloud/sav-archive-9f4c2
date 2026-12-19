@@ -39,6 +39,16 @@ def pages(path):
     return None
 
 
+COVERS = [
+    ("cover-p1.pdf", "أولى ابتدائي", "Grade 1"),
+    ("cover-p2.pdf", "تانية ابتدائي", "Grade 2"),
+    ("cover-p3.pdf", "تالتة ابتدائي", "Grade 3"),
+    ("cover-p4.pdf", "رابعة ابتدائي", "Grade 4"),
+    ("cover-p5.pdf", "خامسة ابتدائي", "Grade 5"),
+    ("cover-p6.pdf", "سادسة ابتدائي", "Grade 6"),
+]
+
+
 def main():
     meta = {"generated": None, "books": []}
     for name, ar, en in BOOKS:
@@ -50,6 +60,16 @@ def main():
             entry["pages"] = pages(path)
             entry["md5"], entry["sha256"] = digest(path)
         meta["books"].append(entry)
+    meta["covers"] = []
+    for name, ar, en in COVERS:
+        rel = "files/term2/" + name
+        path = os.path.join(ROOT, rel)
+        entry = {"file": rel, "name_ar": ar, "name_en": en, "present": os.path.exists(path)}
+        if entry["present"]:
+            entry["bytes"] = os.path.getsize(path)
+            entry["pages"] = pages(path)
+            entry["md5"], entry["sha256"] = digest(path)
+        meta["covers"].append(entry)
     out = os.path.join(ROOT, "books-meta.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

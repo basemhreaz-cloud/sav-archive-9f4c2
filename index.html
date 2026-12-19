@@ -190,24 +190,39 @@ function loadBookMeta(){
     }).catch(function(){});
   }catch(e){}
 }
+
+// كفر بيوصل جديد (زي سادسة) بيتضاف من نفسه لو الملف موجود في books-meta.json
+function addMissingCover(){
+  var meta=BOOKMETA['cover-p6.pdf'];
+  if(!meta) return;
+  if(document.querySelector('#list a.dl[href*="cover-p6.pdf"]')) return;
+  var ref=document.querySelector('#list a.dl[href*="cover-p5.pdf"]');
+  if(!ref) return;
+  var card=ref.closest('article');
+  if(!card) return;
+  var clone=card.cloneNode(true);
+  clone.querySelectorAll('*').forEach(function(e){
+    if(e.children.length===0&&e.textContent.indexOf('خامسة')>-1){e.textContent=e.textContent.replace(/خامسة/g,'سادسة')}
+  });
+  var link=clone.querySelector('a.dl');
+  if(link){link.setAttribute('href',link.getAttribute('href').replace('cover-p5.pdf','cover-p6.pdf'))}
+  var dataK=clone.getAttribute('data-k');
+  if(dataK){clone.setAttribute('data-k',dataK.replace(/خامسة/g,'سادسة'))}
+  card.parentNode.insertBefore(clone,card.nextSibling);
+}
+
+function updateCount(data){
+  var n=document.querySelectorAll('#list a.dl[href]').length;
+  var sub=(data&&data.sub)||'';
+  document.getElementById('libSub').textContent=sub.replace(/[٠-٩0-9]+\s*ملف/, ar(n)+' ملف');
+}
 function render(data){
   DATA=data;
   var list=document.getElementById('list');
   var chips=document.getElementById('chips');
   var html='', chipHtml='';
   document.getElementById('libTitle').textContent=data.title||'مكتبتك';
-  // العد محسوب من البيانات نفسها مش مكتوب في النص
-  (function(){
-    var urls={}, n=0;
-    (data.sections||[]).forEach(function(sec){
-      (sec.items||[]).forEach(function(it){
-        if(it.editions){it.editions.forEach(function(v){if(v.u&&!urls[v.u]){urls[v.u]=1;n++}});return}
-        if(it.u&&!urls[it.u]){urls[it.u]=1;n++}
-      });
-    });
-    var label=(data.sub||'').replace(/[٠-٩0-9]+\s*ملف/, ar(n)+' ملف');
-    document.getElementById('libSub').textContent=label;
-  })();
+  // العد بيتحسب بعد الرسم من أزرار التنزيل نفسها (تحت)
   document.getElementById('stamp').textContent=data.stamp||'';
   data.sections.forEach(function(sec,si){
     var count=sec.items.length;
@@ -245,6 +260,8 @@ function render(data){
     html+='</section>';
   });
   list.innerHTML=html;
+  addMissingCover();
+  updateCount(data);
   chips.innerHTML=chipHtml;
   document.getElementById('lockView').style.display='none';
   document.getElementById('libView').classList.add('on');

@@ -61,5 +61,67 @@
    "md5": "5866bdd03550f0f5250386dbb2b187ef",
    "sha256": "3f7d851cdc7af1015b00ebd428584c1bc2274082d855cacabbfd8411a7558dc0"
   }
+ ],
+ "covers": [
+  {
+   "file": "files/term2/cover-p1.pdf",
+   "name_ar": "أولى ابتدائي",
+   "name_en": "Grade 1",
+   "present": true,
+   "bytes": 5608411,
+   "pages": 2,
+   "md5": "92beb62399cef9d89dd4c877bce2edab",
+   "sha256": "3767232fa7b8bec72f5a221132f64c18c5458c08f7bb660ca6cf1a318494d02a"
+  },
+  {
+   "file": "files/term2/cover-p2.pdf",
+   "name_ar": "تانية ابتدائي",
+   "name_en": "Grade 2",
+   "present": true,
+   "bytes": 3632312,
+   "pages": 2,
+   "md5": "77f198a61595863401d488b2d701ef98",
+   "sha256": "a3c6367cf2e0df40414ef628ae960f90db06f63199d90a61b95136fc67894603"
+  },
+  {
+   "file": "files/term2/cover-p3.pdf",
+   "name_ar": "تالتة ابتدائي",
+   "name_en": "Grade 3",
+   "present": true,
+   "bytes": 4812364,
+   "pages": 2,
+   "md5": "657445658e12564f13087e01a7d775c2",
+   "sha256": "6fa78e9a16fa0abc690cff7850bbd5cf89fdfd757009c70e8f99782bf3284371"
+  },
+  {
+   "file": "files/term2/cover-p4.pdf",
+   "name_ar": "رابعة ابتدائي",
+   "name_en": "Grade 4",
+   "present": true,
+   "bytes": 1409828,
+   "pages": 2,
+   "md5": "6f64ae27eaeda34c4b2ffb5ed74c5392",
+   "sha256": "412511ad8a56003871d8fa008806fe4f8fc1e552d921b7d47d7a4bff54ff9ee5"
+  },
+  {
+   "file": "files/term2/cover-p5.pdf",
+   "name_ar": "خامسة ابتدائي",
+   "name_en": "Grade 5",
+   "present": true,
+   "bytes": 3200677,
+   "pages": 2,
+   "md5": "13a2e7d85bf7843952d80f04dfe366ad",
+   "sha256": "bd4e6bf23d298b49d1a6c2ee030c6906d92738dd1e58f79050c2047c986405d8"
+  },
+  {
+   "file": "files/term2/cover-p6.pdf",
+   "name_ar": "سادسة ابتدائي",
+   "name_en": "Grade 6",
+   "present": true,
+   "bytes": 11804406,
+   "pages": 2,
+   "md5": "5ee95d220a23d97e599f7917e72c3380",
+   "sha256": "6ad8fcc2f2a9cbe766fce26276833a276612f4d9d99e77ed88008c49060f3e62"
+  }
  ]
 }
