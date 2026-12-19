@@ -200,7 +200,7 @@ function loadBookMeta(){
       if(!j||!j.books)return;
       j.books.forEach(function(b){if(b&&b.present){BOOKMETA[baseName(b.file)]=b;if(b.alias)BOOKMETA[b.alias]=b}});
       (j.covers||[]).forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
-      (j.index||[]).forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
+      (j.index||[]).forEach(function(b){if(b&&b.present){var k=baseName(b.file);if(!BOOKMETA[k])BOOKMETA[k]=b}});
     }).catch(function(){});
   }catch(e){}
 }
