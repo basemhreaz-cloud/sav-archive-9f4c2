@@ -222,6 +222,7 @@ function render(data){
   var list=document.getElementById('list');
   var chips=document.getElementById('chips');
   var html='', chipHtml='';
+  var seenU={};  // نفس الملف مايتكررش مرتين في الصفحة
   document.getElementById('libTitle').textContent=data.title||'مكتبتك';
   // العد بيتحسب بعد الرسم من أزرار التنزيل نفسها (تحت)
   document.getElementById('stamp').textContent=data.stamp||'';
@@ -237,6 +238,7 @@ function render(data){
       if(it.editions){
         html+='<article class="f editions" data-k="'+esc(it.t+' امتحانات الترم الأول نسخة الطالب المدرس')+'"><h3 class="t">'+esc(it.t)+'</h3>';
         it.editions.forEach(function(v){
+          if(v.u&&seenU[v.u])return; if(v.u)seenU[v.u]=1;
           var _p=pagesOf(v.u)||v.pages, _b=bytesOf(v.u)||v.bytes;
           var m=ar(_p)+' صفحة · '+(v.sizeText||mb(_b));
           html+='<div class="edition"><div class="body"><p class="edition-label">'+esc(v.t)+'</p><p class="m">'+esc(m)+'</p></div>'
@@ -245,6 +247,7 @@ function render(data){
         html+='</article>';
         return;
       }
+      if(it.u&&seenU[it.u])return; if(it.u)seenU[it.u]=1;
       var meta=[];
       var _ip=pagesOf(it.u)||it.pages, _ib=bytesOf(it.u)||it.bytes;
       if(_ip){meta.push(ar(_ip)+' صفحة')}
