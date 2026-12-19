@@ -216,6 +216,9 @@ function addMissingCover(){
   });
   var link=clone.querySelector('a.dl');
   if(link){link.setAttribute('href',link.getAttribute('href').replace('cover-p5.pdf','cover-p6.pdf'))}
+  // الأرقام بتتاخد من الملف نفسه مش من الكارت اللي اتنقل منه
+  var mEl=clone.querySelector('p.m');
+  if(mEl&&meta.pages&&meta.bytes){mEl.textContent=ar(meta.pages)+' صفحة · '+mb(meta.bytes)}
   var dataK=clone.getAttribute('data-k');
   if(dataK){clone.setAttribute('data-k',dataK.replace(/خامسة/g,'سادسة'))}
   card.parentNode.insertBefore(clone,card.nextSibling);
