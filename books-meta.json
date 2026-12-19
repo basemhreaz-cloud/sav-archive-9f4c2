@@ -6,10 +6,10 @@
    "name_ar": "أولى ابتدائي",
    "name_en": "Grade 1",
    "present": true,
-   "bytes": 33359804,
+   "bytes": 41615552,
    "pages": 208,
-   "md5": "9f2002207dda575444a73cbd3aaac36e",
-   "sha256": "0a45dc8349e796cafee7f6b085d958d4ca84da40c8e2fdeb75fee009609341a8"
+   "md5": "4dd80d15da9b05f28d4a0a5685125204",
+   "sha256": "85c2e619c16240798f80f5f1dc1efb9b0aa4338814a8a127440f4d9f03dc3b5a"
   },
   {
    "file": "files/term2/p2-book.pdf",
@@ -524,7 +524,7 @@
   {
    "file": "files/term2/p1-book.pdf",
    "present": true,
-   "bytes": 33359804,
+   "bytes": 41615552,
    "pages": 208
   },
   {
