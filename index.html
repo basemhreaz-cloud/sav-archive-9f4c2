@@ -268,7 +268,7 @@ function render(data){
       var _ip=pagesOf(it.u)||it.pages, _ib=bytesOf(it.u)||it.bytes;
       if(_ip){meta.push(ar(_ip)+' صفحة')}
       if(_ib){meta.push(mb(_ib))}
-      var _nt=cleanNote(it.note); if(_nt){meta.push(_nt)}
+      // مفيش سطور نسخ أو ملاحظات شغل على الكارت: اسم، صف، ترم، صفحات، حجم، تنزيل
       var searchKey=(it.t+' '+(it.f||'')).toLowerCase();
       if(it.u){
         html+='<article class="f" data-k="'+esc(searchKey)+'"><div class="body"><p class="t">'+esc(it.t)+'</p><p class="m">'+esc(meta.join(' · '))+'</p>'+(cleanLabel(it.f)?'<p class="fn">'+esc(cleanLabel(it.f))+'</p>':'')+(it.warn?'<p class="fw">'+esc(it.warn)+'</p>':'')+'</div>'
