@@ -51,7 +51,7 @@ COVERS = [
 
 
 def main():
-    meta = {"generated": None, "books": []}
+    meta = {"generated": None, "books": [], "covers": [], "index": []}
     for name, ar, en in BOOKS:
         rel = "files/term2/" + name
         path = os.path.join(ROOT, rel)
@@ -61,7 +61,6 @@ def main():
             entry["pages"] = pages(path)
             entry["md5"], entry["sha256"] = digest(path)
         meta["books"].append(entry)
-    meta["covers"] = []
     for name, ar, en in COVERS:
         rel = "files/term2/" + name
         path = os.path.join(ROOT, rel)
@@ -71,13 +70,26 @@ def main():
             entry["pages"] = pages(path)
             entry["md5"], entry["sha256"] = digest(path)
         meta["covers"].append(entry)
+    # كل ملف PDF في files/ — الأرقام اللي بتظهر على الصفحة بتتقرا من هنا
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "files")):
+        dirnames.sort()
+        for name in sorted(filenames):
+            if not name.lower().endswith(".pdf"):
+                continue
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            meta["index"].append({
+                "file": rel,
+                "present": True,
+                "bytes": os.path.getsize(path),
+                "pages": pages(path),
+            })
     out = os.path.join(ROOT, "books-meta.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
-    for b in meta["books"]:
-        print("%-14s %s" % (os.path.basename(b["file"]),
-                            ("%s صفحة · %s بايت · %s" % (b.get("pages"), b.get("bytes"), (b.get("md5") or "")[:12]))
-                            if b["present"] else "ناقص"))
+    for b in meta["books"] + meta["covers"]:
+        print(b["file"], b.get("pages"), "صفحة ·", b.get("bytes"), "بايت ·", (b.get("md5") or "")[:12])
+    print("index:", len(meta["index"]), "pdf files")
 
 
 if __name__ == "__main__":

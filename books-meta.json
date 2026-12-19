@@ -133,5 +133,433 @@
    "md5": "5ee95d220a23d97e599f7917e72c3380",
    "sha256": "6ad8fcc2f2a9cbe766fce26276833a276612f4d9d99e77ed88008c49060f3e62"
   }
+ ],
+ "index": [
+  {
+   "file": "files/banks/m1-bank.pdf",
+   "present": true,
+   "bytes": 12359668,
+   "pages": 44
+  },
+  {
+   "file": "files/banks/m2-bank.pdf",
+   "present": true,
+   "bytes": 11856982,
+   "pages": 41
+  },
+  {
+   "file": "files/banks/m3-bank.pdf",
+   "present": true,
+   "bytes": 11338519,
+   "pages": 42
+  },
+  {
+   "file": "files/banks/p1-bank.pdf",
+   "present": true,
+   "bytes": 6923243,
+   "pages": 19
+  },
+  {
+   "file": "files/banks/p2-bank.pdf",
+   "present": true,
+   "bytes": 16880626,
+   "pages": 36
+  },
+  {
+   "file": "files/banks/p3-bank.pdf",
+   "present": true,
+   "bytes": 5853262,
+   "pages": 42
+  },
+  {
+   "file": "files/banks/p4-bank.pdf",
+   "present": true,
+   "bytes": 3192072,
+   "pages": 26
+  },
+  {
+   "file": "files/banks/p5-bank.pdf",
+   "present": true,
+   "bytes": 3247128,
+   "pages": 40
+  },
+  {
+   "file": "files/banks/p6-bank.pdf",
+   "present": true,
+   "bytes": 3100068,
+   "pages": 42
+  },
+  {
+   "file": "files/exams-t1/m1-student.pdf",
+   "present": true,
+   "bytes": 6163243,
+   "pages": 106
+  },
+  {
+   "file": "files/exams-t1/m1-teacher.pdf",
+   "present": true,
+   "bytes": 5080537,
+   "pages": 80
+  },
+  {
+   "file": "files/exams-t1/m2-student.pdf",
+   "present": true,
+   "bytes": 21671055,
+   "pages": 85
+  },
+  {
+   "file": "files/exams-t1/m3-student.pdf",
+   "present": true,
+   "bytes": 5382534,
+   "pages": 72
+  },
+  {
+   "file": "files/exams-t1/m3-teacher.pdf",
+   "present": true,
+   "bytes": 4777933,
+   "pages": 73
+  },
+  {
+   "file": "files/exams-t1/p1-student.pdf",
+   "present": true,
+   "bytes": 4477862,
+   "pages": 40
+  },
+  {
+   "file": "files/exams-t1/p1-teacher.pdf",
+   "present": true,
+   "bytes": 4844664,
+   "pages": 42
+  },
+  {
+   "file": "files/exams-t1/p2-student.pdf",
+   "present": true,
+   "bytes": 2882804,
+   "pages": 82
+  },
+  {
+   "file": "files/exams-t1/p2-teacher.pdf",
+   "present": true,
+   "bytes": 4288346,
+   "pages": 90
+  },
+  {
+   "file": "files/exams-t1/p3-student.pdf",
+   "present": true,
+   "bytes": 5386057,
+   "pages": 51
+  },
+  {
+   "file": "files/exams-t1/p3-teacher.pdf",
+   "present": true,
+   "bytes": 5720198,
+   "pages": 52
+  },
+  {
+   "file": "files/exams-t1/p4-student.pdf",
+   "present": true,
+   "bytes": 3144139,
+   "pages": 97
+  },
+  {
+   "file": "files/exams-t1/p4-teacher.pdf",
+   "present": true,
+   "bytes": 4825120,
+   "pages": 114
+  },
+  {
+   "file": "files/exams-t1/p5-student.pdf",
+   "present": true,
+   "bytes": 22391921,
+   "pages": 63
+  },
+  {
+   "file": "files/exams-t1/p6-student.pdf",
+   "present": true,
+   "bytes": 6149243,
+   "pages": 113
+  },
+  {
+   "file": "files/exams-t1/p6-teacher.pdf",
+   "present": true,
+   "bytes": 5150119,
+   "pages": 95
+  },
+  {
+   "file": "files/foundation/level-1-book.pdf",
+   "present": true,
+   "bytes": 26124923,
+   "pages": 119
+  },
+  {
+   "file": "files/foundation/level-1-cover-bleed.pdf",
+   "present": true,
+   "bytes": 466282,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-1-cover.pdf",
+   "present": true,
+   "bytes": 466136,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-2-book.pdf",
+   "present": true,
+   "bytes": 21438449,
+   "pages": 119
+  },
+  {
+   "file": "files/foundation/level-2-cover-bleed.pdf",
+   "present": true,
+   "bytes": 469151,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-2-cover.pdf",
+   "present": true,
+   "bytes": 469255,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-3-book.pdf",
+   "present": true,
+   "bytes": 13156321,
+   "pages": 103
+  },
+  {
+   "file": "files/foundation/level-3-cover-bleed.pdf",
+   "present": true,
+   "bytes": 485568,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-3-cover.pdf",
+   "present": true,
+   "bytes": 485373,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-4-book.pdf",
+   "present": true,
+   "bytes": 19832490,
+   "pages": 73
+  },
+  {
+   "file": "files/foundation/level-4-cover-bleed.pdf",
+   "present": true,
+   "bytes": 432687,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-4-cover.pdf",
+   "present": true,
+   "bytes": 432243,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-5-book.pdf",
+   "present": true,
+   "bytes": 13766244,
+   "pages": 85
+  },
+  {
+   "file": "files/foundation/level-5-cover-bleed.pdf",
+   "present": true,
+   "bytes": 448058,
+   "pages": 2
+  },
+  {
+   "file": "files/foundation/level-5-cover.pdf",
+   "present": true,
+   "bytes": 447891,
+   "pages": 2
+  },
+  {
+   "file": "files/keys/m1-key.pdf",
+   "present": true,
+   "bytes": 4025867,
+   "pages": 10
+  },
+  {
+   "file": "files/keys/m2-key.pdf",
+   "present": true,
+   "bytes": 2834613,
+   "pages": 19
+  },
+  {
+   "file": "files/keys/m3-key.pdf",
+   "present": true,
+   "bytes": 4089619,
+   "pages": 23
+  },
+  {
+   "file": "files/keys/p1-key.pdf",
+   "present": true,
+   "bytes": 327663,
+   "pages": 3
+  },
+  {
+   "file": "files/keys/p2-key.pdf",
+   "present": true,
+   "bytes": 277617,
+   "pages": 6
+  },
+  {
+   "file": "files/keys/p3-key.pdf",
+   "present": true,
+   "bytes": 397957,
+   "pages": 5
+  },
+  {
+   "file": "files/keys/p4-key.pdf",
+   "present": true,
+   "bytes": 345842,
+   "pages": 11
+  },
+  {
+   "file": "files/keys/p5-key.pdf",
+   "present": true,
+   "bytes": 309035,
+   "pages": 16
+  },
+  {
+   "file": "files/keys/p6-key.pdf",
+   "present": true,
+   "bytes": 4025801,
+   "pages": 10
+  },
+  {
+   "file": "files/kg2/phonics-1.pdf",
+   "present": true,
+   "bytes": 16307212,
+   "pages": 90
+  },
+  {
+   "file": "files/kg2/phonics-2.pdf",
+   "present": true,
+   "bytes": 14352149,
+   "pages": 75
+  },
+  {
+   "file": "files/kg2/phonics-3.pdf",
+   "present": true,
+   "bytes": 19796971,
+   "pages": 87
+  },
+  {
+   "file": "files/kg2/phonics-cover.pdf",
+   "present": true,
+   "bytes": 380158,
+   "pages": 1
+  },
+  {
+   "file": "files/kg2/term1-notes.pdf",
+   "present": true,
+   "bytes": 10658372,
+   "pages": 31
+  },
+  {
+   "file": "files/kg2/term2-notes.pdf",
+   "present": true,
+   "bytes": 10543498,
+   "pages": 32
+  },
+  {
+   "file": "files/sec3/foundation-30p.pdf",
+   "present": true,
+   "bytes": 1290744,
+   "pages": 30
+  },
+  {
+   "file": "files/sec3/volume-1.pdf",
+   "present": true,
+   "bytes": 11171758,
+   "pages": 291
+  },
+  {
+   "file": "files/sec3/volume-2.pdf",
+   "present": true,
+   "bytes": 2910890,
+   "pages": 122
+  },
+  {
+   "file": "files/term2/cover-p1.pdf",
+   "present": true,
+   "bytes": 5608411,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/cover-p2.pdf",
+   "present": true,
+   "bytes": 3632312,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/cover-p3.pdf",
+   "present": true,
+   "bytes": 4812364,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/cover-p4.pdf",
+   "present": true,
+   "bytes": 1409828,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/cover-p5.pdf",
+   "present": true,
+   "bytes": 3200677,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/cover-p6.pdf",
+   "present": true,
+   "bytes": 11804406,
+   "pages": 2
+  },
+  {
+   "file": "files/term2/p1-book.pdf",
+   "present": true,
+   "bytes": 33359804,
+   "pages": 208
+  },
+  {
+   "file": "files/term2/p2-book.pdf",
+   "present": true,
+   "bytes": 15187245,
+   "pages": 201
+  },
+  {
+   "file": "files/term2/p3-book.pdf",
+   "present": true,
+   "bytes": 42366322,
+   "pages": 306
+  },
+  {
+   "file": "files/term2/p4-book.pdf",
+   "present": true,
+   "bytes": 7492295,
+   "pages": 206
+  },
+  {
+   "file": "files/term2/p5-book.pdf",
+   "present": true,
+   "bytes": 38717907,
+   "pages": 208
+  },
+  {
+   "file": "files/term2/p6-book-2.pdf",
+   "present": true,
+   "bytes": 7064882,
+   "pages": 104
+  },
+  {
+   "file": "files/term2/p6-book.pdf",
+   "present": true,
+   "bytes": 23934826,
+   "pages": 220
+  }
  ]
 }

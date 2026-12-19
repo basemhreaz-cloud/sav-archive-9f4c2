@@ -182,12 +182,21 @@ var BOOKMETA={};
 function baseName(u){if(!u)return '';var m=String(u).split('?')[0].split('/');return m[m.length-1]}
 function pagesOf(u){var b=BOOKMETA[baseName(u)];return b&&b.pages?b.pages:null}
 function bytesOf(u){var b=BOOKMETA[baseName(u)];return b&&b.bytes?b.bytes:null}
+function cleanNote(s){
+  if(!s)return '';
+  return String(s).split('·').map(function(x){return x.trim()}).filter(function(x){return x&&!/[A-Za-z]/.test(x)}).join(' · ');
+}
+function cleanLabel(s){
+  s=String(s||'').trim();
+  return (!s||/[A-Za-z]/.test(s))?'':s;
+}
 function loadBookMeta(){
   try{
     return fetch('books-meta.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       if(!j||!j.books)return;
       j.books.forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
       (j.covers||[]).forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
+      (j.index||[]).forEach(function(b){if(b&&b.present)BOOKMETA[baseName(b.file)]=b});
     }).catch(function(){});
   }catch(e){}
 }
@@ -240,7 +249,7 @@ function render(data){
         it.editions.forEach(function(v){
           if(v.u&&seenU[v.u])return; if(v.u)seenU[v.u]=1;
           var _p=pagesOf(v.u)||v.pages, _b=bytesOf(v.u)||v.bytes;
-          var m=ar(_p)+' صفحة · '+(v.sizeText||mb(_b));
+          var m=ar(_p)+' صفحة · '+mb(_b);
           html+='<div class="edition"><div class="body"><p class="edition-label">'+esc(v.t)+'</p><p class="m">'+esc(m)+'</p></div>'
             +(v.u?'<a class="dl" href="'+esc(v.u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('تنزيل '+v.t+' '+it.t)+'">تنزيل</a>':'<span class="dl">قريب</span>')+'</div>';
         });
@@ -251,11 +260,11 @@ function render(data){
       var meta=[];
       var _ip=pagesOf(it.u)||it.pages, _ib=bytesOf(it.u)||it.bytes;
       if(_ip){meta.push(ar(_ip)+' صفحة')}
-      if(it.sizeText){meta.push(it.sizeText)}else if(_ib){meta.push(mb(_ib))}
-      if(it.note){meta.push(it.note)}
+      if(_ib){meta.push(mb(_ib))}
+      var _nt=cleanNote(it.note); if(_nt){meta.push(_nt)}
       var searchKey=(it.t+' '+(it.f||'')).toLowerCase();
       if(it.u){
-        html+='<article class="f" data-k="'+esc(searchKey)+'"><div class="body"><p class="t">'+esc(it.t)+'</p><p class="m">'+esc(meta.join(' · '))+'</p><p class="fn">'+esc(it.f||'')+'</p>'+(it.warn?'<p class="fw">'+esc(it.warn)+'</p>':'')+'</div>'
+        html+='<article class="f" data-k="'+esc(searchKey)+'"><div class="body"><p class="t">'+esc(it.t)+'</p><p class="m">'+esc(meta.join(' · '))+'</p>'+(cleanLabel(it.f)?'<p class="fn">'+esc(cleanLabel(it.f))+'</p>':'')+(it.warn?'<p class="fw">'+esc(it.warn)+'</p>':'')+'</div>'
           +'<a class="dl'+(it.k==='cover'?' peach':'')+'" href="'+esc(it.u)+'" target="_blank" rel="noopener noreferrer">تنزيل</a></article>';
       }else{
         html+='<article class="f soon" data-k="'+esc(searchKey)+'"><div class="body"><p class="t">'+esc(it.t)+'</p><p class="m">'+esc(meta.join(' · '))+'</p></div><span class="dl">قريب</span></article>';
