@@ -16,10 +16,10 @@
    "name_ar": "تانية ابتدائي",
    "name_en": "Grade 2",
    "present": true,
-   "bytes": 15187245,
+   "bytes": 15119763,
    "pages": 201,
-   "md5": "aada744713944c125ff13dd90ce53a0d",
-   "sha256": "ec1d3b647f768cfe5857b09fa59617c820247274dd2e91af9a958a0690784a55"
+   "md5": "d995b409f13144340b1eaf40cfe98200",
+   "sha256": "3ce5e0eecd6ca8f1b252571d1bc290b4aef6be57562cc8a04efcedcbfcebf2a6"
   },
   {
    "file": "files/term2/p3-book.pdf",
@@ -530,7 +530,7 @@
   {
    "file": "files/term2/p2-book.pdf",
    "present": true,
-   "bytes": 15187245,
+   "bytes": 15119763,
    "pages": 201
   },
   {
