@@ -56,10 +56,10 @@
    "name_ar": "سادسة ابتدائي",
    "name_en": "Grade 6",
    "present": true,
-   "bytes": 26539966,
+   "bytes": 20786775,
    "pages": 220,
-   "md5": "e1b8a21c07ab364fd37a29e5cb7889d3",
-   "sha256": "07f54092b7e14dc9a84a409875d8fd85aca88d565995c8145fc45cad4ddf455e"
+   "md5": "88320ea3189bd6d5ed2f8a27c975ce1c",
+   "sha256": "7dbd50d1d7ff507fd523adbd2883b270b8e507919d5d6f76244acdbb15c70e0d"
   },
   {
    "file": "files/term2/p6-book-2.pdf",
